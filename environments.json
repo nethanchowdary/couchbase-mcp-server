@@ -1,0 +1,65 @@
+{
+  "_comment": "SSH usernames are stored per-user in ~/.couchbase-mcp/credentials.json. Copy this file and add your own environments. See README for tunnel setup.",
+  "environments": {
+    "local": {
+      "name": "Local Development",
+      "type": "local",
+      "connection_string": "couchbase://localhost",
+      "default_username": "Administrator",
+      "timeout_seconds": 30,
+      "tunnel": null
+    },
+    "remote-tunnel": {
+      "name": "Remote via SSH tunnel (single node)",
+      "type": "remote-tunnel",
+      "connection_string": "couchbase://127.0.0.1:8091",
+      "default_username": "Administrator",
+      "timeout_seconds": 120,
+      "tunnel": {
+        "type": "single",
+        "ssh_user": null,
+        "ssh_host": "bastion.example.com",
+        "ssh_port": "22",
+        "local_port": 8091,
+        "remote_host": "couchbase-node.internal",
+        "remote_port": 8091,
+        "ports": [
+          { "local": 8091, "remote": 8091 },
+          { "local": 8092, "remote": 8092 },
+          { "local": 8093, "remote": 8093 },
+          { "local": 8094, "remote": 8094 },
+          { "local": 8095, "remote": 8095 },
+          { "local": 8096, "remote": 8096 },
+          { "local": 11210, "remote": 11210 },
+          { "local": 11207, "remote": 11207 }
+        ]
+      }
+    },
+    "remote-multinode": {
+      "name": "Remote cluster via SSH tunnel (multi-node example)",
+      "type": "remote-multinode",
+      "connection_string": "couchbase://127.0.0.1,127.0.0.2,127.0.0.3",
+      "default_username": "Administrator",
+      "timeout_seconds": 300,
+      "tunnel": {
+        "type": "multinode",
+        "ssh_user": null,
+        "ssh_host": "bastion.example.com",
+        "ssh_port": "22",
+        "nodes": [
+          { "local": "127.0.0.1", "remote": "cb-node-1.internal" },
+          { "local": "127.0.0.2", "remote": "cb-node-2.internal" },
+          { "local": "127.0.0.3", "remote": "cb-node-3.internal" }
+        ]
+      }
+    },
+    "remote-direct": {
+      "name": "Remote direct connection (VPN or reachable host)",
+      "type": "remote-direct",
+      "connection_string": "couchbase://couchbase.example.com",
+      "default_username": "Administrator",
+      "timeout_seconds": 120,
+      "tunnel": null
+    }
+  }
+}

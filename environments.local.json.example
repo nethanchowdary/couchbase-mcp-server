@@ -1,0 +1,25 @@
+{
+  "_comment": "Copy to environments.local.json (gitignored) to add private environments without committing them.",
+  "environments": {
+    "my-staging": {
+      "name": "My staging cluster",
+      "type": "remote-tunnel",
+      "connection_string": "couchbase://127.0.0.1:8091",
+      "default_username": "reader",
+      "timeout_seconds": 300,
+      "tunnel": {
+        "type": "single",
+        "ssh_user": null,
+        "ssh_host": "jump-host.example.com",
+        "ssh_port": "22",
+        "local_port": 8091,
+        "remote_host": "10.0.0.5",
+        "remote_port": 8091,
+        "ports": [
+          { "local": 8091, "remote": 8091 },
+          { "local": 11210, "remote": 11210 }
+        ]
+      }
+    }
+  }
+}
